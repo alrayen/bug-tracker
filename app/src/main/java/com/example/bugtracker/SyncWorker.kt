@@ -21,9 +21,9 @@ class SyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
             repo.sync()
             Result.success()
         } catch (e: IOException) {
-            Result.retry() // no internet or server down -> try again later
+            Result.retry()
         } catch (e: HttpException) {
-            if (e.code() >= 500) Result.retry() else Result.failure() // 4xx = bad data, retry won't help
+            if (e.code() >= 500) Result.retry() else Result.failure()
         }
     }
 

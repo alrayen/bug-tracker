@@ -18,7 +18,6 @@ interface IssueApi {
 }
 
 object RetrofitClient {
-    // 10.0.2.2 is the address of your PC as seen from the Android emulator
     private const val BASE_URL = "http://10.0.2.2:3000/"
 
     val api: IssueApi = Retrofit.Builder()

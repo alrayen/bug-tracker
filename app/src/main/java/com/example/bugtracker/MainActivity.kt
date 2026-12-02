@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        SyncWorker.schedule(this) // sync once when the app opens
+        SyncWorker.schedule(this)
         setContent {
             BugTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->

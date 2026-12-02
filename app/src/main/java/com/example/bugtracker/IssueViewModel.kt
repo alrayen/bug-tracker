@@ -17,7 +17,6 @@ class IssueViewModel(app: Application, private val state: SavedStateHandle) : An
     val issues: StateFlow<List<Issue>> =
         repo.issues.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    // Form draft is kept in SavedStateHandle, so it survives rotation and process death
     val title = state.getStateFlow("title", "")
     val description = state.getStateFlow("description", "")
     val priority = state.getStateFlow("priority", "MEDIUM")
@@ -29,7 +28,6 @@ class IssueViewModel(app: Application, private val state: SavedStateHandle) : An
     fun submit() {
         if (title.value.isBlank()) return
         viewModelScope.launch {
-            // saved in Room first, so the issue is never only in memory
             repo.create(title.value.trim(), description.value.trim(), priority.value)
             state["title"] = ""
             state["description"] = ""
