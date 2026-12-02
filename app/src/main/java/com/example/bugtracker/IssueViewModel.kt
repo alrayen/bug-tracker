@@ -30,7 +30,7 @@ class IssueViewModel(app: Application, private val state: SavedStateHandle) : An
         if (title.value.isBlank()) return
         viewModelScope.launch {
             // saved in Room first, so the issue is never only in memory
-            repo.create(title.value, description.value, priority.value)
+            repo.create(title.value.trim(), description.value.trim(), priority.value)
             state["title"] = ""
             state["description"] = ""
             Toast.makeText(getApplication(), "Saved offline, will sync later", Toast.LENGTH_SHORT).show()
